@@ -40,6 +40,9 @@ spec:
           value: "gateway-service.modu.svc.cluster.local"
         - name: STORAGE_HOST
           value: "storage-service.modu.svc.cluster.local"
+        # 검색·공유 메타(og:image·canonical·sitemap)의 절대 주소. nginx 가 sub_filter 로 넣는다(이미지 기본값과 같지만 환경별로 명시).
+        - name: PUBLIC_ORIGIN
+          value: "https://dev-shop.joonsublim.com"
         # nginx.conf.template 의 upstream 은 gateway-service:8000(과 storage-service:9999)을 이름으로 resolve 한다 — Service 이름이 같다.
         # resolver 는 NGINX_ENTRYPOINT_LOCAL_RESOLVERS 로 파드의 /etc/resolv.conf(클러스터 DNS)에서 읽는다.
         readinessProbe:
