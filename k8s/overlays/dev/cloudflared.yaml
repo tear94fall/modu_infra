@@ -4,6 +4,7 @@
 #   joonsublim.com, www    → web-root:80            (루트 정적 소개 페이지, web-root.yaml)
 #   bungeoppang.joonsublim.com → bungeoppang:80   (붕어빵 굽기 게임, 정적 페이지 — 2026-12-27)
 #   takoyaki.joonsublim.com → takoyaki:80         (다코야끼 굽기 게임, 정적 페이지 — 2026-12-27)
+#   squishy.joonsublim.com → squishy:80           (말랑말랑 스퀴시, 정적 페이지 — 2027-01-02)
 # 콘솔(8081/8084/8085)·Argo(8090)·설정 서버(8888)·관측 UI 는 일부러 넣지 않는다(할 일 0-3 — 관리 포트는 맥 loopback 만). 밖에서 써야 하면 Cloudflare Access 뒤에.
 # 터널은 `cloudflared tunnel create modu-dev`(맥, ~/.cloudflared/cert.pem 로그인 뒤)로 만들었고 DNS 는 `cloudflared tunnel route dns modu-dev <host>`.
 # 자격(<UUID>.json)은 Secret cloudflared(create-infra-secret.sh, k8s/cloudflared-credentials.json). 설정은 아래 ConfigMap — Git 이 원본이다(원격 관리 방식 아님).
@@ -35,6 +36,9 @@ data:
       # 다코야끼 굽기(takoyaki-game, 정적 React) — 2026-12-27. Deployment/Service 는 ~/modu-data/tools/takoyaki/k8s.yaml(로컬 이미지).
       - hostname: takoyaki.joonsublim.com
         service: http://takoyaki:80
+      # 말랑말랑 스퀴시(squishy-game, 정적 React) — 2027-01-02. Deployment/Service 는 ~/modu-data/tools/squishy/k8s.yaml(로컬 이미지).
+      - hostname: squishy.joonsublim.com
+        service: http://squishy:80
       - service: http_status:404
 ---
 apiVersion: apps/v1
